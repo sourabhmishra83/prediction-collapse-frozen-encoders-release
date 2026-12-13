@@ -40,3 +40,12 @@ Training engines and input-preparation code are included for inspection and reus
 The reviewed code and aggregate-results release is archived in Zenodo at [10.5281/zenodo.23445417](https://doi.org/10.5281/zenodo.23445417). `CITATION.cff` supplies the DOI for GitHub’s citation feature; `.zenodo.json` retains the author and MIT license metadata. This citation identifies the archived release; later metadata-only commits do not change the deposited archive. No manuscript, journal submission or acceptance is included or implied.
 
 Mishra S. Prediction collapse in frozen encoder classifiers: code and aggregate results. Zenodo. 2026. https://doi.org/10.5281/zenodo.23445417
+
+
+## Major-revision release v1.2.0
+
+The longer-procedure evidence now covers 540 neural heads, 180 logistic comparators and 1,080 source-validation auxiliary fits over three grouped splits and five seeds. Results are under `results/major_revision_r1`; runtime differences are documented in the adjacent records. These are fitted configurations, not independent population samples. Source collapse is 70/540 at best validation CE and 0/540 at best F1 or final. All 70 CE-selected collapses occur at update 1 with unique validation-loss minima. Full-grid three-rule and collapse-cutoff summaries are included.
+
+`first_stage_*` uncertainty outputs cover only split 42/seeds 0–2. Full-grid saved-margin bootstrap execution is separate; no full-grid confidence intervals are claimed in this release. Wilson bands in the follow-up outputs are nominal binomial references and do not account for shared splits/cohorts. The original DOI above archives v1.0.0; this revision release has not been assigned a new Zenodo DOI.
+
+The numerical engines are in `code/revision_r1` and `code/revision_r1_replication`. They expect the author's separately retained configuration/input manifests and frozen private inputs; saved experiment-plan files are intentionally absent. Code inspection and aggregate verification are public, while exact private-input replay requires authorized data access. No raw text, identifiers, row-level labels/predictions, embeddings, weights, Monant expert annotations, manuscripts or saved plans are included. MIT applies to original code and aggregate outputs; third-party source terms remain separate.

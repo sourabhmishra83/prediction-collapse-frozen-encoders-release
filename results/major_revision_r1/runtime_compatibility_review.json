@@ -1,0 +1,31 @@
+{
+  "actual_runtime": {
+    "cuda": "13.0",
+    "gpu": "Tesla T4",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "python": "3.13.18",
+    "scipy": "1.16.3",
+    "sklearn": "1.6.1",
+    "torch": "2.14.1+cu130"
+  },
+  "interpretation": "A documented patch-version change, not proof of bitwise equivalence; disclose when comparing the reused first stage.",
+  "parent_runtime": {
+    "cuda": "13.0",
+    "gpu": "Tesla T4",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "python": "3.13.16",
+    "scipy": "1.16.3",
+    "sklearn": "1.6.1",
+    "torch": "2.14.1+cu130"
+  },
+  "policy": "Only CPython 3.13.16 to 3.13.18 accepted; every numerical library/CUDA/GPU stays exact. One actual runtime per replication result folder. No version spoofing; numerical engine records the real Python version.",
+  "review_date": "2026-12-12",
+  "reviewed_exception": {
+    "python": {
+      "actual": "3.13.18",
+      "expected": "3.13.16"
+    }
+  }
+}

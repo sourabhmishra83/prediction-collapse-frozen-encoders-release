@@ -1,0 +1,21 @@
+{
+  "code_sha256": {
+    "common.py": "b3867842564b0c51aba2b04a34c7f4debaa3a07ddbe3f7383e073a4a8fe5b2c4",
+    "run.py": "3ca1d83b247eabdf983a3389c804f438daefc6763b9b0f3850fe844413e059e6",
+    "selfcheck.py": "a34eb725644c7e114182eb8862615ba7c063f1a32690cf3c17796d4762b88b19",
+    "summarize.py": "7d5db6e310f9f16c4e3ecac293e6aef61be4f018a16e95c94687f8c63ffb94da"
+  },
+  "cuda": "13.0",
+  "deterministic_algorithms": true,
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "plan_sha256": "1eba990ef46e3d9a9f58564c2ebf5149b46874d1d66c9ef7d0175bbdb549aa95",
+  "python": "3.13.16",
+  "scipy": "1.16.3",
+  "sklearn": "1.6.1",
+  "tf32": false,
+  "threads": 2,
+  "torch": "2.14.1+cu130"
+}

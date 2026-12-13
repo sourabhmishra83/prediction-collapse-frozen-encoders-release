@@ -1,0 +1,4 @@
+transform,stop_reason,count,min,median,max
+center_only,source_validation_CE_early_stop,36,300,300.0,390
+raw,source_validation_CE_early_stop,36,300,300.0,620
+standardize,source_validation_CE_early_stop,36,300,300.0,300

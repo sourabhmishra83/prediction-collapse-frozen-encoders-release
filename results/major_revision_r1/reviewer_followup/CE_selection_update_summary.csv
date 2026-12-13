@@ -1,0 +1,6 @@
+transform,collapsed,count,min,median,max
+center_only,False,162,1,30.0,190
+center_only,True,18,1,1.0,1
+raw,False,128,1,60.0,520
+raw,True,52,1,1.0,1
+standardize,False,180,1,10.0,50

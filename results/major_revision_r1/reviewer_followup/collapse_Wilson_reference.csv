@@ -1,0 +1,25 @@
+transform,endpoint,collapsed,n,wilson_low,wilson_high,scope
+center_only,best_AUROC,1,180,0.0009813660672160131,0.030793070766379105,nominal binomial reference; configurations share data/initializations; not cluster-adjusted population coverage
+center_only,best_CE,18,180,0.06419425113081786,0.15252214720647256,nominal binomial reference; configurations share data/initializations; not cluster-adjusted population coverage
+center_only,best_F1,0,180,1.734723475976807e-18,0.020895497921613042,nominal binomial reference; configurations share data/initializations; not cluster-adjusted population coverage
+center_only,final,0,180,1.734723475976807e-18,0.020895497921613042,nominal binomial reference; configurations share data/initializations; not cluster-adjusted population coverage
+center_only,initial,54,180,0.23780501249550134,0.37055318667314374,nominal binomial reference; configurations share data/initializations; not cluster-adjusted population coverage
+center_only,update_1,49,180,0.21246499152370985,0.3414985130850248,nominal binomial reference; configurations share data/initializations; not cluster-adjusted population coverage
+center_only,update_30,19,180,0.06862299432957421,0.1589723429196983,nominal binomial reference; configurations share data/initializations; not cluster-adjusted population coverage
+center_only,update_300,0,180,1.734723475976807e-18,0.020895497921613042,nominal binomial reference; configurations share data/initializations; not cluster-adjusted population coverage
+raw,best_AUROC,23,180,0.08667497947852412,0.18443611341867663,nominal binomial reference; configurations share data/initializations; not cluster-adjusted population coverage
+raw,best_CE,52,180,0.22763384273435067,0.3589664786103303,nominal binomial reference; configurations share data/initializations; not cluster-adjusted population coverage
+raw,best_F1,0,180,1.734723475976807e-18,0.020895497921613042,nominal binomial reference; configurations share data/initializations; not cluster-adjusted population coverage
+raw,final,0,180,1.734723475976807e-18,0.020895497921613042,nominal binomial reference; configurations share data/initializations; not cluster-adjusted population coverage
+raw,initial,128,180,0.6410335213896696,0.7723661572656493,nominal binomial reference; configurations share data/initializations; not cluster-adjusted population coverage
+raw,update_1,106,180,0.515882202785973,0.6581808198057403,nominal binomial reference; configurations share data/initializations; not cluster-adjusted population coverage
+raw,update_30,60,180,0.2685841614927578,0.4050476711477798,nominal binomial reference; configurations share data/initializations; not cluster-adjusted population coverage
+raw,update_300,0,180,1.734723475976807e-18,0.020895497921613042,nominal binomial reference; configurations share data/initializations; not cluster-adjusted population coverage
+standardize,best_AUROC,2,180,0.0030523748459926232,0.03960100089958457,nominal binomial reference; configurations share data/initializations; not cluster-adjusted population coverage
+standardize,best_CE,0,180,1.734723475976807e-18,0.020895497921613042,nominal binomial reference; configurations share data/initializations; not cluster-adjusted population coverage
+standardize,best_F1,0,180,1.734723475976807e-18,0.020895497921613042,nominal binomial reference; configurations share data/initializations; not cluster-adjusted population coverage
+standardize,final,0,180,1.734723475976807e-18,0.020895497921613042,nominal binomial reference; configurations share data/initializations; not cluster-adjusted population coverage
+standardize,initial,0,180,1.734723475976807e-18,0.020895497921613042,nominal binomial reference; configurations share data/initializations; not cluster-adjusted population coverage
+standardize,update_1,0,180,1.734723475976807e-18,0.020895497921613042,nominal binomial reference; configurations share data/initializations; not cluster-adjusted population coverage
+standardize,update_30,0,180,1.734723475976807e-18,0.020895497921613042,nominal binomial reference; configurations share data/initializations; not cluster-adjusted population coverage
+standardize,update_300,0,180,1.734723475976807e-18,0.020895497921613042,nominal binomial reference; configurations share data/initializations; not cluster-adjusted population coverage

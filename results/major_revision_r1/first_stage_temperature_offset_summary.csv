@@ -1,0 +1,13 @@
+transform,domain,rule,records,collapsed,macro_f1,auroc
+center_only,cross_domain,temperature_plus_prior,72,27,0.4401691193763719,0.568234018358342
+center_only,cross_domain,uncalibrated_plus_prior,72,28,0.43575404917186256,0.568234018358342
+center_only,source_test,temperature_plus_prior,36,12,0.657029518573268,0.7644054214288879
+center_only,source_test,uncalibrated_plus_prior,36,12,0.6531342110822358,0.7644054214288879
+raw,cross_domain,temperature_plus_prior,72,25,0.44987997240112576,0.5548873315097896
+raw,cross_domain,uncalibrated_plus_prior,72,24,0.4459914629078161,0.5548873315097896
+raw,source_test,temperature_plus_prior,36,12,0.6638268805612579,0.7467339881094681
+raw,source_test,uncalibrated_plus_prior,36,12,0.6647082032957318,0.7467339881094681
+standardize,cross_domain,temperature_plus_prior,72,26,0.4575668048637881,0.551486983104588
+standardize,cross_domain,uncalibrated_plus_prior,72,26,0.45271167097809834,0.551486983104588
+standardize,source_test,temperature_plus_prior,36,12,0.648888987733288,0.7546074783606794
+standardize,source_test,uncalibrated_plus_prior,36,12,0.6518740954692279,0.7546074783606794

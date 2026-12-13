@@ -1,0 +1,10 @@
+transform,loss,collapse_direction,records
+center_only,unweighted_ce,class1,6
+center_only,unweighted_ce,none,12
+center_only,weighted_ce,none,18
+raw,unweighted_ce,class0,2
+raw,unweighted_ce,class1,9
+raw,unweighted_ce,none,7
+raw,weighted_ce,none,18
+standardize,unweighted_ce,none,18
+standardize,weighted_ce,none,18
