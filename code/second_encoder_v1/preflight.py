@@ -1,4 +1,7 @@
-"""Validate preparation and numerical fixtures without any optimizer step."""
+"""Validate input files and numerical fixtures for the associated execution script.
+
+Usage: python code/second_encoder_v1/preflight.py --help lists the command-line inputs and options.
+"""
 from pathlib import Path
 import argparse,json,hashlib
 import pandas as pd

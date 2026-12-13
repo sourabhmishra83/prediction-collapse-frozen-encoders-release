@@ -1,4 +1,7 @@
-"""Preparation tests only: no model fitting, backward pass or optimizer steps."""
+"""Check numerical functions and result-verification fixtures on synthetic data.
+
+Usage: Run python code/standardization_v1/selfcheck.py from the project root with the input paths defined in the script.
+"""
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -47,7 +50,7 @@ def main():
         (folder / 'payload.txt').write_text('fixture', encoding='utf-8')
         write(folder / 'result.json', {'job': job, 'plan_sha256': 'fixture-plan',
                                       'files_sha256': {'payload.txt': digest(folder / 'payload.txt')}})
-        # Completed-job branch returns before any model/optimizer creation.
+
         stub = SimpleNamespace(out=root, h='fixture-plan')
         Study.execute(stub, job)
         (folder / 'payload.txt').write_text('tampered', encoding='utf-8')

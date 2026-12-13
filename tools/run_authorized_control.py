@@ -1,4 +1,7 @@
-"""Finish the authorized pipeline after the first smoke process exits."""
+"""Execute the grouped classifier-control pipeline.
+
+Usage: Run python tools/run_authorized_control.py from the project root with the input paths defined in the script.
+"""
 import sys, time, subprocess, json, os, platform, traceback
 from pathlib import Path
 import psutil

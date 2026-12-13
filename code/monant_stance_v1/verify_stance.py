@@ -1,4 +1,7 @@
-"""Verify saved stance predictions, coverage, selection and paired seeds; never train."""
+"""Verify saved stance predictions, checkpoint selections and aggregate metrics.
+
+Usage: python code/monant_stance_v1/verify_stance.py --help lists the command-line inputs and options.
+"""
 import argparse
 from pathlib import Path
 import numpy as np,pandas as pd

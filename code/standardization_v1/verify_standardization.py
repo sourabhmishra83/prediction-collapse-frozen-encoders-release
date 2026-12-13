@@ -1,4 +1,7 @@
-"""Verify saved scaler, source-only rules, checkpoint replay and paired aggregates. Never trains."""
+"""Check saved feature scalers, decision rules and matched classifier outcomes.
+
+Usage: python code/standardization_v1/verify_standardization.py --help lists the command-line inputs and options.
+"""
 from pathlib import Path
 import argparse
 import numpy as np

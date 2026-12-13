@@ -1,4 +1,7 @@
-"""Numerical checks and verifier fixtures; no optimizer steps or model training."""
+"""Check numerical functions and result-verification fixtures on synthetic data.
+
+Usage: Run python code/monant_stance_v1/selfcheck.py from the project root with the input paths defined in the script.
+"""
 import copy,json,tempfile,hashlib
 from pathlib import Path
 import torch,numpy as np,pandas as pd

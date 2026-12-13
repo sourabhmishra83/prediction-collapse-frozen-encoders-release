@@ -1,4 +1,7 @@
-"""Revision R1 numerical helpers. Importing this file never fits a model."""
+"""Provide file hashing, numerical metrics and configuration-loading utilities.
+
+Usage: Import this module from the corresponding execution or analysis script.
+"""
 from pathlib import Path
 import hashlib, json
 import numpy as np
@@ -37,7 +40,7 @@ def nll(y, z):
 
 
 def objective(theta, x, y, weights=None, C=None):
-    """Weighted mean logistic NLL + ||w||²/(2*C*sum(weights)); intercept unpenalized."""
+
     y = np.asarray(y); sw = np.ones(len(y)) if weights is None else weights
     z = x @ theta[:-1] + theta[-1]; mass = sw.sum()
     error = sw * (sigmoid(z) - y) / mass
@@ -86,7 +89,7 @@ def best_threshold(y, margin):
 
 
 class Selection:
-    """Initialization excluded; strict improvements select earliest ties."""
+
     def __init__(self):
         self.best = {'best_CE':float('inf'),'best_AUROC':-float('inf'),'best_F1':-float('inf')}
         self.updates = {}; self.stop_reference = float('inf'); self.stale = 0
@@ -97,7 +100,7 @@ class Selection:
         for key, value in [('best_CE',m['nll']),('best_AUROC',m['auroc']),('best_F1',m['macro_f1'])]:
             if (value < self.best[key]) if key=='best_CE' else (value > self.best[key]):
                 self.best[key]=value; self.updates[key]=update; changed.append(key)
-        # Update 1 is an additional checkpoint, not one of the scheduled 10-update checks.
+
         if update % 10 == 0:
             if m['nll'] < self.stop_reference - 1e-5:
                 self.stop_reference=m['nll']; self.stale=0

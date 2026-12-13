@@ -1,4 +1,7 @@
-"""Deterministic synthetic checks only. No fit or optimizer step is executed."""
+"""Check numerical functions and result-verification fixtures on synthetic data.
+
+Usage: python code/revision_r1/selfcheck.py --help lists the command-line inputs and options.
+"""
 import argparse, json
 import numpy as np
 from common import objective, sigmoid, Selection, metrics, best_threshold, plan_and_approval
@@ -24,7 +27,7 @@ def check(suite=None,with_torch=False):
     y=np.array([0,0,1,1]);z=np.array([-2,-1,1,2.]);m=metrics(y,z)
     assert m['macro_f1']==1 and m['auroc']==1 and m['confusion_matrix']==[[2,0],[0,2]]
     assert not m['collapsed'] and metrics(y,np.ones(4))['collapse_direction']=='class1'
-    assert metrics(y,np.zeros(4))['collapse_direction']=='class0' # strict >0 matches archived argmax ties.
+    assert metrics(y,np.zeros(4))['collapse_direction']=='class0'
     for i in range(10):
         yy=rng.integers(0,2,20);zz=np.round(rng.normal(size=20),1)
         if set(yy)!={0,1}:continue
@@ -40,7 +43,7 @@ def check(suite=None,with_torch=False):
         net=model().eval(); original={k:v.clone() for k,v in net.state_dict().items()}
         with torch.no_grad():assert net(torch.zeros(2,768)).shape==(2,2)
         assert state_hash(net.state_dict())==state_hash(original)
-        # Synthetic extreme held-out values cannot influence the source-cohort transform.
+
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder);(root/'prepared').mkdir()
             pd.DataFrame({'row_index':[0,1]}).to_csv(root/'prepared/cohort.csv',index=False)

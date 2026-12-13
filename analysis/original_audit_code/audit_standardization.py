@@ -1,3 +1,7 @@
+"""Compare feature-standardization outcomes with matched raw-feature outcomes.
+
+Usage: Run python analysis/original_audit_code/audit_standardization.py from the project root with the input paths defined in the script.
+"""
 from pathlib import Path
 import json, hashlib, ast
 import numpy as np
@@ -36,7 +40,7 @@ for frame in [d,e]:
         assert close((tp*tn-fp*fn)/den if den else 0,row.mcc)
         direction='class1' if (tp+fp)/n>=.98 else 'class0' if (tn+fn)/n>=.98 else 'none'
         assert bool(row.collapsed)==(direction!='none')
-        # Source implementation uses class_0/class_1 labels; compare collapse flag above.
+
 base=pd.read_csv(S/'prepared/baseline_decisions.csv')
 rebuilt=d.merge(base,left_on=['baseline_job_id','target','rule'],right_on=['job_id','target','rule'],suffixes=('_standardized','_raw_features'),validate='one_to_one')
 assert len(rebuilt)==648

@@ -1,3 +1,7 @@
+"""Check saved evaluation metrics and class-prediction directions.
+
+Usage: Run python analysis/original_audit_code/audit_review_v110.py from the project root with the input paths defined in the script.
+"""
 from pathlib import Path
 import json,hashlib,pandas as pd,numpy as np,torch
 R=Path.cwd();O=R/'deliverables/paper_v1_10';O.mkdir(exist_ok=True)
@@ -11,7 +15,7 @@ rows=[]
 for c in plan['caches']:
  folder=R/'experiments/score_audit_private/cache'/c['encoder']/c['source'];p=folder/'vectors.pt';assert sha(p)==c['sha256'] and sha(folder/'metadata.json')==c['metadata_sha256'];sp=planp.parent/f"splits/{c['source']}_s42.csv";expected=next(j['split_sha256'] for j in plan['jobs'] if j['source']==c['source']);assert sha(sp)==expected
  split=pd.read_csv(sp);ids=split.query("split=='train'").row_index.to_numpy();x=torch.load(p,map_location='cpu',weights_only=True).numpy()[ids].astype(np.float64);assert np.isfinite(x).all();norm=np.linalg.norm(x,axis=1);assert (norm>0).all();u=x/norm[:,None];n=len(u);mean_cos=float((np.square(u.sum(axis=0)).sum()-n)/(n*(n-1)))
- # Check the efficient exact estimator against explicit pair products on a fixture subset.
+
  v=u[:20];explicit=float((v@v.T)[~np.eye(len(v),dtype=bool)].mean());fast=float((np.square(v.sum(axis=0)).sum()-len(v))/(len(v)*(len(v)-1)));assert abs(explicit-fast)<1e-12
  rows.append({'encoder':c['encoder'],'source':c['source'],'split_seed':42,'population':'full source training reference pool, not resampled cohorts','training_rows':n,'dimensions':x.shape[1],'mean_pairwise_cosine':mean_cos,'median_vector_norm':float(np.median(norm)),'median_coordinate_sd':float(np.median(x.std(axis=0,ddof=0))),'cache_sha256':c['sha256'],'split_sha256':expected});verified[str(p.relative_to(R))]=c['sha256'];del x,u
 pd.DataFrame(rows).to_csv(O/'feature_geometry.csv',index=False)
@@ -19,7 +23,7 @@ e=pd.read_csv(R/'deliverables/paper_v1_7/endpoint_shares_and_direction.csv');e=e
 f=pd.concat([pd.read_csv(R/'deliverables/paper_v1_8'/f'{stage}_decision_evaluations.csv') for stage in ['linear','mirror']],ignore_index=True);assert len(f)==1944 and f.job_id.nunique()==216
 f.groupby(['family','encoder','source','target','loss','ratio','rule','collapse_direction']).size().reset_index(name='evaluations').to_csv(O/'decision_directions_by_condition.csv',index=False)
 p=f.pivot(index=['job_id','encoder','source','target','family','loss','ratio','seed'],columns='rule',values='collapse_direction').reset_index();p.groupby(['family','raw','source_prior']).size().reset_index(name='evaluations').to_csv(O/'raw_to_offset_direction.csv',index=False)
-# Source-validation-only offset; no target test priors used.
+
 offsets=[]
 for j in plan['jobs']:
  if j['family']!='linear':continue

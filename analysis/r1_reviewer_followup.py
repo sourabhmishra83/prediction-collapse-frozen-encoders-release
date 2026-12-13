@@ -1,4 +1,7 @@
-"""Saved-aggregate/log analyses requested in the December reviewer follow-up; no fits."""
+"""Summarize saved checkpoint timing, prediction directions, decision rules and collapse thresholds.
+
+Usage: Run python analysis/r1_reviewer_followup.py from the project root with the input paths defined in the script.
+"""
 from pathlib import Path
 import hashlib,json
 import numpy as np,pandas as pd
@@ -43,7 +46,7 @@ plan=json.loads((R/'experiments/revision_r1_replication/plan.json').read_text())
 for source_name in ['coaid','fakenewsnet','liar']:
  for split in [42,43,44]:
   sp=R/'experiments/revision_r1_replication/prepared/splits'/f'{source_name}_s{split}.csv'
-  # Cohort and split file hashes are checked again before interpretation.
+
   jobs=[j for j in plan['neural_jobs'] if j['source']==source_name and j['split_seed']==split]
   assert hashlib.sha256(sp.read_bytes()).hexdigest()==jobs[0]['split_sha256']
   frame=pd.read_csv(sp);prior.append({'source':source_name,'split':split,'native_val_prevalence':frame.loc[frame.split=='val','label'].mean()})

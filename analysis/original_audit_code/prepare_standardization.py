@@ -1,3 +1,7 @@
+"""Prepare matched inputs and initial states for feature-standardization comparisons.
+
+Usage: Run python analysis/original_audit_code/prepare_standardization.py from the project root with the input paths defined in the script.
+"""
 from pathlib import Path
 import hashlib,json,shutil,pandas as pd,zipfile
 R=Path.cwd();E=R/'experiments/standardization';P=E/'prepared';P.mkdir(exist_ok=True);old=R/'experiments/priority_controls';oldplan=old/'prepared/plan.json'
@@ -15,7 +19,7 @@ for j in a['existing_heads']:
  baseline[j['job_id']]={'initial_parameter_sha256':result['initial_parameter_sha256'],'selected_optimizer_update':result['selected_optimizer_update'],'result_sha256':j['result_sha256'],'original_job':result['job'],'initialization_validation':result['initialization_validation'],'selected_validation':result['selected_validation'],'final_validation':result['final_validation'],'test_targets':result['test_targets']}
  job={k:j[k] for k in ['encoder','source','ratio','loss','seed','fixed_n','split','cohort','split_sha256','cohort_sha256']};job.update(family='standardized_mlp',split_seed=42,baseline_job_id=j['job_id'],job_id=f"standard_{j['encoder']}_{j['source']}_p{j['ratio']:.2f}_{j['loss']}_r{j['seed']}");job['job_sha256']=hashlib.sha256(json.dumps(job,sort_keys=True).encode()).hexdigest();jobs.append(job)
 assert len(jobs)==len(baseline)==72
-# Reuse exact archived random initial heads across Torch versions; no new training.
+
 for seed in range(3):
  oldid=f'bert_arch_coaid_s42_p0.50_tbase_unweighted_ce_r{seed}'
  folder=R/'experiments/second_encoder/completed_audit/downloaded/results'/oldid

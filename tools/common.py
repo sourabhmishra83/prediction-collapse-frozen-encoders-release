@@ -1,3 +1,7 @@
+"""Provide file hashing, numerical metrics and configuration-loading utilities.
+
+Usage: Import this module from the corresponding execution or analysis script.
+"""
 from pathlib import Path
 import hashlib,json
 ROOT=Path(__file__).resolve().parents[1]

@@ -1,4 +1,7 @@
-"""Prospective three-class weakly supervised stance experiment; CUDA by default."""
+"""Train and evaluate three-class claim-article stance classifiers.
+
+Usage: python code/monant_stance_v1/run_stance.py --help lists the command-line inputs and options.
+"""
 import argparse,copy,hashlib,json,platform,time,uuid
 from pathlib import Path
 import numpy as np,pandas as pd,torch
@@ -28,12 +31,12 @@ def execute(input_dir,out,spec=None,synthetic_vectors=None):
  record={'spec':spec,'input_sha256':manifest['sha256'],'code_sha256':{p.name:digest(p) for p in HERE.glob('*.py')},'environment':{'python':platform.python_version(),'torch':torch.__version__,'transformers':transformers.__version__,'sklearn':sklearn.__version__,'numpy':np.__version__,'pandas':pd.__version__,'scipy':scipy.__version__,'device':str(device),'gpu':torch.cuda.get_device_name(0) if device.type=='cuda' else None,'tf32':False,'sparse_scatter_bitwise_determinism_not_guaranteed':True},'synthetic_only':synthetic_vectors is not None}
  if (out/'execution_contract.json').exists() and read(out/'execution_contract.json')!=record:raise ValueError('Frozen runtime/code/input changed; choose a new RUN_LABEL')
  write(out/'execution_contract.json',record)
- # Frozen row identities/labels support result verification without restricted texts.
+
  index=d[['row_id','label_id','split','article_group','claim_group']];index.to_csv(out/'evaluation_index.csv',index=False)
  plan=[{'model':model,'loss':loss,'seed':seed,'job_id':f'{model}_{loss}_s{seed}'} for model in spec['models'] for loss in spec['losses'] for seed in spec['seeds']]
  for job in plan:job['job_sha256']=fingerprint(job)
  write(out/'run_plan.json',{'jobs':plan,'contract_sha256':fingerprint(record),'planned_training_jobs':len(plan)})
- # Populate all embeddings before resetting any paired head/training RNG seed.
+
  cache=out/'features.pt'
  if synthetic_vectors is not None:vectors=synthetic_vectors.float()
  elif cache.exists():

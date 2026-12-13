@@ -1,3 +1,7 @@
+"""Check classifier-grid coverage and reconstruct confusion-matrix metrics from public aggregates.
+
+Usage: Run python review/verify_major_revision.py from the project root with the input paths defined in the script.
+"""
 from pathlib import Path
 import csv,json,hashlib,math
 r=Path(__file__).resolve().parents[1];d=r/'results/major_revision_r1'

@@ -1,3 +1,7 @@
+"""Check saved calibration, prediction and checkpoint metrics.
+
+Usage: Run python analysis/original_audit_code/audit_review_v111.py from the project root with the input paths defined in the script.
+"""
 from pathlib import Path
 import json,hashlib,pandas as pd,numpy as np,torch
 R=Path.cwd();O=R/'deliverables/paper_v1_11';O.mkdir(exist_ok=True)

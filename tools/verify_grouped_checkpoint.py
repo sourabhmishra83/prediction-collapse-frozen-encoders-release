@@ -1,4 +1,7 @@
-"""Replay a saved selected checkpoint against cached test embeddings."""
+"""Evaluate a saved classifier checkpoint against cached test embeddings.
+
+Usage: Run python tools/verify_grouped_checkpoint.py from the project root with the input paths defined in the script.
+"""
 import sys
 import torch
 import pandas as pd

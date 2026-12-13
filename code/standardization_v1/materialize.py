@@ -1,4 +1,7 @@
-"""Copy only hash-matched frozen feature caches to ephemeral local storage."""
+"""Copy and verify feature-cache inputs in the execution workspace.
+
+Usage: python code/standardization_v1/materialize.py --help lists the command-line inputs and options.
+"""
 from pathlib import Path
 import argparse, shutil
 from study_common import digest

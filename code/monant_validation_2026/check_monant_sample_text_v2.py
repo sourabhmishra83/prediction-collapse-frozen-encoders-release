@@ -1,3 +1,7 @@
+"""Compare sampled source records with the corresponding local dataset records.
+
+Usage: Run python code/monant_validation_2026/check_monant_sample_text_v2.py from the project root with the input paths defined in the script.
+"""
 import pandas as pd, json, sys, re, collections
 from pathlib import Path
 sys.stdout.reconfigure(encoding='utf-8')

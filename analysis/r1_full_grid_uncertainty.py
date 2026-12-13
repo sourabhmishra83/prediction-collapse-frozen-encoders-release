@@ -1,4 +1,7 @@
-"""Paired fixed-model uncertainty from saved margins. Never fits a model."""
+"""Compute paired text-group bootstrap intervals and exact McNemar references from saved margins.
+
+Usage: Import this module from the corresponding execution or analysis script.
+"""
 from pathlib import Path
 import hashlib,json,os,time,threading,contextlib,zipfile,platform
 os.environ.setdefault('OPENBLAS_NUM_THREADS','2')

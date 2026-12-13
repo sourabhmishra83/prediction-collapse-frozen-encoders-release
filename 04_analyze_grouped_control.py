@@ -1,4 +1,7 @@
-"""Verify per-example outcomes before summarizing completed grouped controls."""
+"""Validate prediction records and summarize grouped classifier outcomes.
+
+Usage: Run python 04_analyze_grouped_control.py from the project root with the input paths defined in the script.
+"""
 import sys, json, math
 from pathlib import Path
 import pandas as pd

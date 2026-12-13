@@ -1,3 +1,7 @@
+"""Check checkpoint selection against stored training histories.
+
+Usage: Run python analysis/original_audit_code/audit_selection_v111.py from the project root with the input paths defined in the script.
+"""
 from pathlib import Path
 import json,pandas as pd,hashlib,numpy as np
 R=Path.cwd();O=R/'deliverables/paper_v1_11';a=json.loads((R/'experiments/score_audit_private/review_v111/architecture_result_snapshots.json').read_text(encoding='utf-8'));plan=json.loads((R/'full_study/completed_audit/run_plan.json').read_text(encoding='utf-8'));jobs={j['job_id']:j for j in plan['jobs'] if j['family']=='architecture'};q=pd.read_csv(O/'architecture_endpoint_directions.csv').set_index('job_id');rows=[]

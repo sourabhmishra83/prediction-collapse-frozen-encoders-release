@@ -1,4 +1,7 @@
-"""Frozen 72-job standardization control; importing never trains."""
+"""Train classifier heads on source-standardized features and save endpoint metrics.
+
+Usage: python code/standardization_v1/standardize.py --help lists the command-line inputs and options.
+"""
 from pathlib import Path
 import argparse, hashlib, json, platform, time, uuid
 import numpy as np
@@ -77,7 +80,7 @@ def preflight(suite, assets):
         assert x.dtype == torch.float32 and torch.isfinite(x).all()
     baseline = read(suite / 'prepared/baseline_metadata.json')
     assert len(baseline) == 72
-    # Forward-only initialization check: no fitting or optimizer is involved.
+
     initial = {}
     for seed in range(3):
         model = make_model('tbase', 768, 256, .3)
@@ -162,7 +165,7 @@ class Study:
                          'zero_variance_coordinates': int(zero.sum()), 'zero_sd_replacement': 1.,
                          'statistics_dtype': 'float64', 'transformed_dtype': 'float32'}
         write(pending / 'scaler_record.json', scaler_record)
-        # The same source-cohort transform is used unchanged on every target.
+
         features = {s: transform(self.raw[job['encoder'], s].numpy(), mean, scale)
                     for s in self.plan['spec']['sources']}
         y = self.splits[job['source']].set_index('row_index').label.loc[cohort].to_numpy(int)

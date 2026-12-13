@@ -1,4 +1,7 @@
-"""Regenerate standardized-feature source/transfer comparisons from public aggregates."""
+"""Generate source and transfer comparison plots from public aggregate results.
+
+Usage: Run python review/summarize_results.py from the project root with the input paths defined in the script.
+"""
 from pathlib import Path
 import pandas as pd
 import matplotlib

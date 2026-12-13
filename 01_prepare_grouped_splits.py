@@ -1,4 +1,7 @@
-"""Prepare new split manifests only. Do not train or alter frozen inputs."""
+"""Prepare grouped training, validation and test splits.
+
+Usage: Run python 01_prepare_grouped_splits.py from the project root with the input paths defined in the script.
+"""
 import sys,re,hashlib,json
 from pathlib import Path
 import pandas as pd,numpy as np

@@ -1,3 +1,7 @@
+"""Prepare inputs and model configurations for logistic and neural controls.
+
+Usage: Run python analysis/original_audit_code/prepare_priority_controls.py from the project root with the input paths defined in the script.
+"""
 from pathlib import Path
 import hashlib,json,shutil,sys,copy
 import pandas as pd

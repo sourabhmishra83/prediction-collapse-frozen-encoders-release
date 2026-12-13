@@ -1,4 +1,7 @@
-"""Check planned rows, per-example predictions, provenance, endpoints and comparisons."""
+"""Check encoder-replication predictions, endpoint metrics and paired comparisons.
+
+Usage: python code/second_encoder_v1/verify_replication.py --help lists the command-line inputs and options.
+"""
 import argparse
 from pathlib import Path
 import pandas as pd

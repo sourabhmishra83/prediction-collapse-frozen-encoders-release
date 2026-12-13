@@ -1,4 +1,7 @@
-"""Shared, explicit scientific operations for the prospective full-study controls."""
+"""Provide data splitting, graph construction, model and metric functions.
+
+Usage: Import this module from the corresponding execution or analysis script.
+"""
 from pathlib import Path
 import hashlib, json, random, math
 import numpy as np
@@ -83,7 +86,7 @@ def seed_everything(seed):
     if torch.cuda.is_available():torch.cuda.manual_seed_all(seed)
 
 class SourceReferences:
-    """Fit only source training text; receive-only source neighbors for new queries."""
+
     def __init__(self,texts,config):
         from sklearn.feature_extraction.text import TfidfVectorizer
         from sklearn.neighbors import NearestNeighbors

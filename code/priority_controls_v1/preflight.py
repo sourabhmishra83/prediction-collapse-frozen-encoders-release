@@ -1,4 +1,7 @@
-"""Fixtures and frozen preparation checks; zero model fitting/optimizer steps."""
+"""Validate input files and numerical fixtures for the associated execution script.
+
+Usage: python code/priority_controls_v1/preflight.py --help lists the command-line inputs and options.
+"""
 from pathlib import Path
 import argparse,json
 import torch

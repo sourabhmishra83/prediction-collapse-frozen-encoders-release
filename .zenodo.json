@@ -1,14 +1,14 @@
 {
   "title": "Prediction collapse in frozen encoder classifiers: code and aggregate results",
   "upload_type": "software",
-  "description": "2026 frozen-encoder code and aggregate results including the completed 540-head longer-procedure grid, 180 logistic comparators and 1080 source-validation auxiliary fits. Original v1.0.0 is archived at https://doi.org/10.5281/zenodo.23445417; that DOI does not archive this v1.2.0 revision. No manuscripts, saved experiment plans, restricted inputs, row-level records, embeddings or weights are included. Full-grid saved-margin uncertainty analysis remains separate.",
+  "description": "2026 frozen-encoder code and aggregate results including the completed 540-head longer-procedure grid, 180 logistic comparators and 1080 source-validation auxiliary fits. Original v1.0.0 is archived at https://doi.org/10.5281/zenodo.23445417; that DOI does not archive this v1.2.1 revision. No manuscripts, saved experiment plans, restricted inputs, row-level records, embeddings or weights are included. Full-grid saved-margin uncertainty analysis remains separate.",
   "creators": [
     {
       "name": "Mishra, Sourabh"
     }
   ],
   "license": "MIT",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "access_right": "open",
   "keywords": [
     "prediction collapse",

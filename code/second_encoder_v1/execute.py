@@ -1,4 +1,7 @@
-"""Run only the exact, explicitly approved 36-job replication plan."""
+"""Execute the configured encoder-replication classifier comparisons.
+
+Usage: python code/second_encoder_v1/execute.py --help lists the command-line inputs and options.
+"""
 import argparse
 from pathlib import Path
 from study_common import read,digest

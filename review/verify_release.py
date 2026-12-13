@@ -1,4 +1,7 @@
-"""Read-only public evidence checks, requiring Python's standard library only."""
+"""Verify release checksums, aggregate coverage and saved confusion-matrix metrics.
+
+Usage: Run python review/verify_release.py from the project root with the input paths defined in the script.
+"""
 from pathlib import Path
 import ast, csv, hashlib, json, math
 

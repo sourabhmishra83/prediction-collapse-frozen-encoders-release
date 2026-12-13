@@ -1,4 +1,7 @@
-"""Recompute stored predictions and check plan, graph and selection provenance."""
+"""Check saved predictions, input identities and checkpoint selections.
+
+Usage: python code/second_encoder_v1/verify.py --help lists the command-line inputs and options.
+"""
 import argparse
 from pathlib import Path
 import numpy as np
@@ -64,8 +67,8 @@ def verify(out,allow_partial=False,allow_smoke=False):
     write(out/'analysis/verification.json',report)
     if rows:
         frame=pd.DataFrame(rows);frame.to_csv(out/'analysis/verified_endpoints.csv',index=False)
-        # Keep split-specific seed summaries. Reusing seeds across splits/ratios does
-        # not turn all rows into independent population-level observations.
+
+
         keys=['family','source','target','split_seed','ratio','model','loss','batch_size','updates','endpoint']
         summary=frame.groupby(keys).agg(n=('job_id','size'),macro_f1_mean=('macro_f1','mean'),
             macro_f1_sd=('macro_f1','std'),collapsed_count=('collapsed','sum')).reset_index()

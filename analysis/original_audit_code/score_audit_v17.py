@@ -1,3 +1,7 @@
+"""Reconstruct classifier score and decision metrics from saved outputs.
+
+Usage: Run python analysis/original_audit_code/score_audit_v17.py from the project root with the input paths defined in the script.
+"""
 from pathlib import Path
 import json,hashlib,sys
 import torch,numpy as np,pandas as pd

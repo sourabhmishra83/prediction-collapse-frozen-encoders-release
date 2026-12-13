@@ -1,4 +1,7 @@
-"""Execute the new controls only with --execute; never overwrite completed jobs."""
+"""Train and evaluate classifier heads using the supplied experiment configuration.
+
+Usage: python full_study/run.py --help lists the command-line inputs and options.
+"""
 import argparse, copy, hashlib, json, os, platform, sys, time, uuid
 from pathlib import Path
 import numpy as np
@@ -130,8 +133,8 @@ class Runner:
         if fingerprint({k:v for k,v in job.items() if k!='job_sha256'})!=job['job_sha256']:raise ValueError('Job hash mismatch')
         if job['input_sha256']!=self.contract['inputs'][job['source']]['sha256']:raise ValueError('Job/input contract mismatch')
         write(self.out/'live_status.json',{'phase':'running','job':job['job_id'],'started_unix_seconds':time.time()})
-        # Encoder construction consumes RNG state. Populate all caches BEFORE resetting
-        # the paired head/training seed, independent of job order or cache warmness.
+
+
         for target in self.spec['sources']:self.encode(target)
         source=job['source'];ss=job['split_seed'];graph=job['model']!='tbase';context=self.context(source,ss,graph)
         global_rows=pd.read_csv(self.out/job['cohort']).row_index.to_numpy()
@@ -143,7 +146,7 @@ class Runner:
         initial_hash=hashlib.sha256(b''.join(v.detach().cpu().numpy().tobytes() for v in model.state_dict().values())).hexdigest()
         init,_,_=self.evaluate(model,source,ss,source,'val')
         initial_test={target:self.evaluate(model,source,ss,target,'test')[1] for target in self.spec['sources']}
-        # Evaluation is deterministic and consumes no training dropout random numbers.
+
         optimizer=torch.optim.AdamW(model.parameters(),lr=cfg['lr'],weight_decay=cfg['weight_decay'])
         weights=None
         if job['loss']=='weighted_ce':

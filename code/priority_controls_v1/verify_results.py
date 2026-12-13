@@ -1,4 +1,7 @@
-"""Recompute private prediction metrics, source-only decisions and checkpoints."""
+"""Recompute prediction metrics and source-derived decision rules from saved results.
+
+Usage: python code/priority_controls_v1/verify_results.py --help lists the command-line inputs and options.
+"""
 from pathlib import Path
 import argparse,json
 import numpy as np,pandas as pd

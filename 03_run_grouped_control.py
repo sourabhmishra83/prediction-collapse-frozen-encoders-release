@@ -1,4 +1,7 @@
-"""Explicitly gated training runner. Preparation does not invoke this file."""
+"""Train classifier heads for grouped evaluation controls.
+
+Usage: python 03_run_grouped_control.py --help lists the command-line inputs and options.
+"""
 import argparse,sys,json,random,copy,math,csv
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent/'tools'))
@@ -34,7 +37,7 @@ def main():
             if saved['job']!=job:raise ValueError('Existing job configuration differs')
             print('Verified completed job: '+job['job_id'],flush=True);continue
         if jobdir.exists():raise FileExistsError('Refusing to overwrite existing job '+job['job_id'])
-        # Create the result directory only after encoding succeeds.
+
         if job['source'] not in encoded:
             df=pd.read_csv(ROOT/job['input'],keep_default_na=False)
             cache=ROOT/'experiments/grouped_control/embedding_cache'/job['source'];cache.mkdir(parents=True,exist_ok=True)

@@ -1,4 +1,7 @@
-"""Create aggregate confusion, recall, threshold and constant-prediction tables."""
+"""Compute aggregate confusion, recall, threshold and constant-prediction diagnostics.
+
+Usage: Run python 05_grouped_diagnostics.py from the project root with the input paths defined in the script.
+"""
 import json
 from pathlib import Path
 import pandas as pd

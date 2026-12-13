@@ -1,4 +1,7 @@
-"""Approved replication orchestration; original numerical engine unchanged."""
+"""Train and evaluate classifier heads using the supplied experiment configuration.
+
+Usage: python code/revision_r1_replication/run.py --help lists the command-line inputs and options.
+"""
 from pathlib import Path
 import argparse,json,platform,time
 import numpy as np,pandas as pd

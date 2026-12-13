@@ -1,3 +1,7 @@
+"""Check source-label construction and stance-dependent label mappings.
+
+Usage: Run python code/monant_validation_2026/validate_monant_v1.py from the project root with the input paths defined in the script.
+"""
 from pathlib import Path
 import json, hashlib, collections, zipfile
 import pandas as pd, numpy as np

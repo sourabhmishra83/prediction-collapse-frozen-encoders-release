@@ -1,4 +1,7 @@
-"""Small synthetic execution checks. Never counts as empirical paper evidence."""
+"""Check the execution and verification pipeline with synthetic inputs.
+
+Usage: Run python full_study/selftest.py from the project root with the input paths defined in the script.
+"""
 import copy, json, tempfile, hashlib
 from pathlib import Path
 import numpy as np
@@ -41,8 +44,8 @@ def main():
             manifest[name]={'filename':p.name,'bytes':p.stat().st_size,'sha256':digest(p)}
             generator=torch.Generator().manual_seed(20+source_index);vectors[name]=torch.randn(100,8,generator=generator)
         out=root/'run';plan=prepare(inputs,out,spec,manifest)
-        # Execute one representative source at p=.8 for six architecture/loss jobs
-        # and all four matched-budget/mode jobs. Other jobs remain intentionally absent.
+
+
         selected=[j for j in plan['jobs'] if j['source']=='coaid' and j['ratio']==.8]
         runner=Runner(inputs,out,'cpu',synthetic_vectors=vectors)
         for job in selected:runner.execute(job)

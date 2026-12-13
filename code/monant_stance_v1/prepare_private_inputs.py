@@ -1,3 +1,7 @@
+"""Prepare the input arrays and metadata used by the stance classifier.
+
+Usage: Run python code/monant_stance_v1/prepare_private_inputs.py from the project root with the input paths defined in the script.
+"""
 from pathlib import Path
 import pandas as pd, json, hashlib, zipfile, collections, numpy as np
 HERE = Path(__file__).resolve().parent

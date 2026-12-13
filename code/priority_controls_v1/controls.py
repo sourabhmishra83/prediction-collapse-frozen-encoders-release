@@ -1,4 +1,7 @@
-"""Approved-plan-only controls. Importing this module never trains."""
+"""Train or evaluate logistic and neural classifier controls on prepared inputs.
+
+Usage: python code/priority_controls_v1/controls.py --help lists the command-line inputs and options.
+"""
 from pathlib import Path
 import argparse,json,hashlib,sys,warnings,uuid,platform
 import numpy as np,pandas as pd,torch,scipy,sklearn
@@ -17,7 +20,7 @@ def logistic_objective_gradient(theta,x,y,sw,C=1.):
  return value,np.r_[x.T@err+w/(C*s),err.sum()]
 
 def best_threshold(y,margin):
- """All distinct source-val decisions; ties closest to zero then lower cutoff."""
+
  y=np.asarray(y,int);s=np.asarray(margin,float);assert len(y)>0 and np.isfinite(s).all() and set(y)<={0,1}
  order=np.argsort(s,kind='stable');v=s[order];ys=y[order];cs=np.r_[0,np.cumsum(ys)]
  candidates=np.unique(np.r_[v,np.nextafter(v[-1],np.inf),0.]);idx=np.searchsorted(v,candidates,side='left')
@@ -145,7 +148,7 @@ def main():
  ap=argparse.ArgumentParser();ap.add_argument('--suite',required=True);ap.add_argument('--input-dir',required=True);ap.add_argument('--assets',required=True);ap.add_argument('--out',required=True);ap.add_argument('--stage',choices=['linear','mirror'],required=True);ap.add_argument('--execute',action='store_true');a=ap.parse_args()
  plan,h=read_plan(a.suite);approval=authorize(a.suite,h,a.execute);preflight(a.suite,a.input_dir,a.assets);torch.set_num_threads(2)
  device='cuda' if torch.cuda.is_available() and a.stage=='mirror' else 'cpu';study=Study(a.suite,a.input_dir,a.assets,a.out,device)
- # Keep one runtime per output stage. Stage environments can differ between CPU/GPU.
+
  write(Path(a.out)/'approval_record.json',approval)
  for j in plan['jobs']:
   if j['stage']==a.stage:study.execute(j)

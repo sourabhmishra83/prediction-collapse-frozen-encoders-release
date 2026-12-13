@@ -1,4 +1,7 @@
-"""Create the prospective 432-job plan; no graph encoding or training."""
+"""Prepare data splits, training cohorts and classifier configurations.
+
+Usage: python full_study/prepare.py --help lists the command-line inputs and options.
+"""
 import argparse
 from pathlib import Path
 import pandas as pd

@@ -1,3 +1,7 @@
+"""Copy and verify feature-cache inputs in the execution workspace.
+
+Usage: python code/priority_controls_v1/materialize.py --help lists the command-line inputs and options.
+"""
 from pathlib import Path
 import argparse,hashlib,json,shutil
 

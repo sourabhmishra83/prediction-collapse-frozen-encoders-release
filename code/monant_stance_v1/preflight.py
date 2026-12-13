@@ -1,4 +1,7 @@
-"""Validate frozen private input package and describe a prospective plan; no training."""
+"""Validate input files and numerical fixtures for the associated execution script.
+
+Usage: python code/monant_stance_v1/preflight.py --help lists the command-line inputs and options.
+"""
 import argparse,json
 from pathlib import Path
 from run_stance import load_inputs,SPEC

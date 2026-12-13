@@ -1,4 +1,7 @@
-"""Approved R1 first-stage runner. Fits require --execute; import never fits."""
+"""Implement classifier training, checkpoint selection and evaluation.
+
+Usage: Import this module from the corresponding execution or analysis script.
+"""
 from pathlib import Path
 import argparse, hashlib, platform, random, shutil, time, uuid, warnings
 import numpy as np
@@ -219,7 +222,7 @@ class Study:
         z=val.best_CE_margin.to_numpy(); y=val.label.to_numpy(); finite=True
         if j['kind']=='temperature':
             fit=minimize_scalar(lambda logt:nll(y,z/np.exp(logt)),method='bounded',bounds=(np.log(.05),np.log(20)),options={'xatol':1e-10,'maxiter':10000})
-            # Include exact boundaries and identity; a boundary optimum is reported, never silently clipped.
+
             candidates=[float(fit.x),np.log(.05),0.,np.log(20)]
             logt=min(candidates,key=lambda t:nll(y,z/np.exp(t))); T=float(np.exp(logt))
             diag={'temperature':T,'optimizer_success':bool(fit.success),'bound_hit':bool(T<=.050001 or T>=19.99999),'source_validation_nll':nll(y,z/T)}
@@ -231,7 +234,7 @@ class Study:
                 fit=minimize(objective,np.array([1.,0.]),args=(x,y,None,None),method='L-BFGS-B',jac=True,
                     options={'maxiter':10000,'gtol':1e-8,'ftol':1e-15,'maxls':100})
             value,grad=objective(fit.x,x,y)
-            # Exact one-dimensional complete/quasi separation in either margin direction.
+
             a=z[y==0]; b=z[y==1]
             separation=bool((a.max()<=b.min() and a.min()<b.max()) or (b.max()<=a.min() and b.min()<a.max()))
             rank_deficient=bool(np.ptp(z)==0)

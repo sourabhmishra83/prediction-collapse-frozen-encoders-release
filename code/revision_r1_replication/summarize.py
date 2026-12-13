@@ -1,4 +1,7 @@
-"""Verify completed artifacts and export aggregate-only review files; never fits."""
+"""Verify completed classifier outputs and export aggregate evaluation results.
+
+Usage: python code/revision_r1_replication/summarize.py --help lists the command-line inputs and options.
+"""
 from pathlib import Path
 import argparse, json, zipfile
 import pandas as pd
@@ -71,7 +74,7 @@ def summarize(suite,out,parent_out):
         'inferential_analysis':'Prespecified paired group bootstrap/McNemar analysis follows independent result verification; no inferential claim from these aggregates alone.',
         'private_outputs':'Per-example scores, model parameters and identifiers stay private. Aggregate ZIP is author review material, not an automatic public release.'}
     write(dest/'completion.json',result)
-    # Deliberate allowlist: never archive per-example CSVs, model weights, plans or manuscript files here.
+
     files=['job_status.csv','endpoint_metrics.csv','decision_rules.csv','neural_training_summary.csv','calibration_fit_summary.csv','validation_trajectories.csv','completion.json']
     with zipfile.ZipFile(dest/'Discover_R1_replication_aggregates.zip','w',zipfile.ZIP_DEFLATED) as z:
         for name in files:z.write(dest/name,name)
