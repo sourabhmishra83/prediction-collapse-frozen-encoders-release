@@ -23,4 +23,4 @@ Source texts, source labels, expert annotations, embeddings and model weights ar
 
 ## Citation
 
-Use the v1.3 version DOI after Zenodo has archived this release. The earlier DOI https://doi.org/10.5281/zenodo.23445417 identifies v1.0.0 and must not be attributed to v1.3. Release: https://github.com/sourabhmishra83/prediction-collapse-frozen-encoders-release/releases/tag/v1.3 . Metadata in CITATION.cff and .zenodo.json identify this version; no invented DOI is supplied.
+Version v1.3 was archived in Zenodo at https://doi.org/10.5281/zenodo.25196525 . The earlier DOI https://doi.org/10.5281/zenodo.23445417 identifies v1.0.0 and must not be attributed to v1.3. Release: https://github.com/sourabhmishra83/prediction-collapse-frozen-encoders-release/releases/tag/v1.3 . CITATION.cff supplies the verified version DOI. The DOI was added to current GitHub citation metadata after archival; the v1.3 tag and its Zenodo source snapshot remain unchanged.
