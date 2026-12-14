@@ -1,0 +1,65 @@
+{
+  "archive_name": "Discover_R1_binary_indices_margins.zip",
+  "bytes": 368981483,
+  "sha256": "4342b1780fed0fd07c22cfa3ef9c03dd26eb0d3354a0d05e1dad2affc7c9478f",
+  "parts": [
+    {
+      "name": "Discover_R1_binary_indices_margins.zip.part01",
+      "bytes": 47185920,
+      "sha256": "ffc7c12a5048a7a2ddabb5d6786784606ea872e7bc89260e060f5597baf73d09"
+    },
+    {
+      "name": "Discover_R1_binary_indices_margins.zip.part02",
+      "bytes": 47185920,
+      "sha256": "731c78ae977422ae4aacedd321f257beb577c90ecedc70e1eb7cede58f8fe42d"
+    },
+    {
+      "name": "Discover_R1_binary_indices_margins.zip.part03",
+      "bytes": 47185920,
+      "sha256": "8e2b1e9d074ae479545a2e9b7227a29774ea234bdacf9da4461b246e1198a433"
+    },
+    {
+      "name": "Discover_R1_binary_indices_margins.zip.part04",
+      "bytes": 47185920,
+      "sha256": "874154d653faa840853cce313b9057426adb74f14568529ac9c83b464eb3e354"
+    },
+    {
+      "name": "Discover_R1_binary_indices_margins.zip.part05",
+      "bytes": 47185920,
+      "sha256": "c09f89d1f9500b95416a65d49e003617c4e4be63ae34ded3445744a0dcf5dbf8"
+    },
+    {
+      "name": "Discover_R1_binary_indices_margins.zip.part06",
+      "bytes": 47185920,
+      "sha256": "5e622ee22ad5b4febedcfcd6bba22757e712439b8bb2d9352478221803651565"
+    },
+    {
+      "name": "Discover_R1_binary_indices_margins.zip.part07",
+      "bytes": 47185920,
+      "sha256": "82978a085beab269c38e700653de2153572e3f2202a4e15fc945bc136b5d5adf"
+    },
+    {
+      "name": "Discover_R1_binary_indices_margins.zip.part08",
+      "bytes": 38680043,
+      "sha256": "735da30fa1d5a9ec63ca9eff6e2c8b9ed118e1ec8671f04422085999b5f975c7"
+    }
+  ],
+  "payloads": 2934,
+  "score_files": 2880,
+  "heads": 720,
+  "split_files": 9,
+  "cohort_files": 45,
+  "sources": [
+    "coaid",
+    "fakenewsnet",
+    "liar"
+  ],
+  "excluded": [
+    "source texts",
+    "labels",
+    "Monant records",
+    "embeddings",
+    "weights"
+  ],
+  "source_row_id_map_sha256": "d644e84ecc068b4df3b0b77fb6d0dbf4706c1b339eb074b60f318b1fc9591986"
+}

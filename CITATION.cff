@@ -1,12 +1,12 @@
 cff-version: 1.2.1
 message: "Please cite the archived code and aggregate-results release using its Zenodo DOI."
 type: software
-title: "Prediction collapse in frozen encoder classifiers: code and aggregate results"
+title: "Prediction collapse in frozen encoder classifiers: code, results and model margins"
 authors:
   - family-names: Mishra
     given-names: Sourabh
-version: "1.2.1"
+version: "1.3"
 license: MIT
 repository-code: "https://github.com/sourabhmishra83/prediction-collapse-frozen-encoders-release"
-url: "https://github.com/sourabhmishra83/prediction-collapse-frozen-encoders-release/releases/tag/v1.2.1"
-date-released: "2026-12-13"
+url: "https://github.com/sourabhmishra83/prediction-collapse-frozen-encoders-release/releases/tag/v1.3"
+date-released: "2026-12-14"

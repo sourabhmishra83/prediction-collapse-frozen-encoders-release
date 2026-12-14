@@ -1,0 +1,5 @@
+# Binary indices and model margins
+
+The eight ordered parts reconstruct the exact author-run ZIP. Run `python review/verify_v13.py --assemble` from the repository root. Each part is below GitHub’s per-file limit so the package is retained in the Git source archive and can be archived by Zenodo, rather than relying on optional release attachments. Original ZIP SHA256: 4342b1780fed0fd07c22cfa3ef9c03dd26eb0d3354a0d05e1dad2affc7c9478f.
+
+The ZIP contains 2,880 score CSVs for 540 neural heads (eight endpoints) and 180 logistic probes, nine grouped split files and 45 cohort files. Scores include source validation and three test targets. Source labels/texts, embeddings, weights and all Monant records are excluded. `source_row_ids.csv` maps zero-based processed-snapshot row indices to record IDs as supplied in the exact input snapshots; IDs can repeat. The combination of source and row_index is the identity key. Obtain labels/texts from the official owners under their terms; data_snapshots.json inside the ZIP records input hashes. Group hashes correspond to normalized text and are not a claim of anonymity.
